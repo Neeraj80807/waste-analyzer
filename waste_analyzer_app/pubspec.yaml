@@ -1,0 +1,40 @@
+name: waste_analyzer_app
+description: AI-powered waste detection and segregation app for field testing.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+  flutter: '>=3.16.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── Camera ────────────────────────────────────────────────────────────────
+  camera: ^0.10.5+9              # Live camera stream access
+
+  # ── AI Inference ──────────────────────────────────────────────────────────
+  flutter_tflite: ^1.0.1         # TFLite inference (Android + iOS)
+
+  # ── Image Handling ────────────────────────────────────────────────────────
+  image: ^4.1.7                  # Image processing utilities
+  image_picker: ^1.0.7           # Pick image from gallery for testing
+  gallery_saver: ^2.3.2          # Save annotated result to gallery
+
+  # ── Permissions ───────────────────────────────────────────────────────────
+  permission_handler: ^11.3.0    # Camera + storage permissions
+
+  # ── UI ───────────────────────────────────────────────────────────────────
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/models/             # TFLite model + metadata

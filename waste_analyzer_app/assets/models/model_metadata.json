@@ -1,0 +1,20 @@
+{
+  "model_name": "waste_yolo11n_seg",
+  "version": "1.0.0",
+  "task": "instance_segmentation",
+  "classes": ["organic", "plastic", "metal", "glass", "paper", "hazardous", "general"],
+  "num_classes": 7,
+  "colors": {
+    "organic":   "4CAF50",
+    "plastic":   "FFC107",
+    "metal":     "9E9E9E",
+    "glass":     "00BCD4",
+    "paper":     "2196F3",
+    "hazardous": "F44336",
+    "general":   "212121"
+  },
+  "input_size": [640, 640],
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.7,
+  "description": "YOLOv11 nano segmentation — 7-class waste detection"
+}

@@ -1,0 +1,95 @@
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+pip-wheel-metadata/
+*.whl
+
+# ─── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ─── Training artifacts (large files — not committed to git) ──────────────────
+phase1_model/data/raw/
+phase1_model/data/processed/
+phase1_model/data/augmented/
+phase1_model/models/checkpoints/
+phase1_model/models/waste_v*/
+phase1_model/models/eval_results/
+
+# ─── Model weights (too large for GitHub — use Git LFS or HuggingFace Hub) ───
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.mlpackage
+*.mlmodel
+*.pb
+
+# ─── Test images (user adds their own) ───────────────────────────────────────
+phase1_model/data/test_input/*
+phase1_model/data/test_output/*
+# Keep the folders themselves
+!phase1_model/data/test_input/.gitkeep
+!phase1_model/data/test_output/.gitkeep
+
+# ─── Ultralytics / YOLO run artifacts ────────────────────────────────────────
+runs/
+*.csv
+results*.png
+confusion_matrix*.png
+labels*.jpg
+train_batch*.jpg
+val_batch*.jpg
+F1_curve.png
+PR_curve.png
+P_curve.png
+R_curve.png
+
+# ─── Flutter / Dart ──────────────────────────────────────────────────────────
+waste_analyzer_app/.dart_tool/
+waste_analyzer_app/.flutter-plugins
+waste_analyzer_app/.flutter-plugins-dependencies
+waste_analyzer_app/build/
+waste_analyzer_app/.packages
+waste_analyzer_app/pubspec.lock
+waste_analyzer_app/android/.gradle/
+waste_analyzer_app/android/local.properties
+waste_analyzer_app/android/app/debug/
+waste_analyzer_app/android/app/release/
+waste_analyzer_app/android/app/profile/
+waste_analyzer_app/ios/Pods/
+waste_analyzer_app/ios/.symlinks/
+waste_analyzer_app/ios/Flutter/flutter_export_environment.sh
+waste_analyzer_app/ios/Flutter/App.framework
+waste_analyzer_app/ios/Flutter/Flutter.framework
+waste_analyzer_app/ios/Flutter/Generated.xcconfig
+waste_analyzer_app/ios/Runner.xcworkspace/
+
+# ─── Node (docs generator) ────────────────────────────────────────────────────
+docs/node_modules/
+docs/package-lock.json
+
+# ─── OS files ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ─── IDE ─────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+.vs/

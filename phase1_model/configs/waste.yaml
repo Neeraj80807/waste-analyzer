@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Waste Analyzer AI — YOLOv11 Dataset Configuration
+# Model: yolo11n-seg (nano segmentation)
+# Task:  Instance segmentation — 7 waste classes
+# ─────────────────────────────────────────────────────────────────────────────
+
+path: ../data/processed   # root dataset directory (relative to this config)
+train: images/train       # training images
+val:   images/val         # validation images
+test:  images/test        # test images (optional)
+
+# ── Class definitions ──────────────────────────────────────────────────────
+nc: 7   # number of classes
+
+names:
+  0: organic      # Food waste, vegetables, garden waste  → Green   #4CAF50
+  1: plastic      # Bottles, bags, packaging              → Yellow  #FFC107
+  2: metal        # Cans, tins, foil, scrap metal         → Gray    #9E9E9E
+  3: glass        # Bottles, jars, broken glass           → Teal    #00BCD4
+  4: paper        # Cardboard, newspapers, cartons        → Blue    #2196F3
+  5: hazardous    # Batteries, chemicals, paint, medical  → Red     #F44336
+  6: general      # Non-recyclable mixed / unknown waste  → Black   #212121
+
+# ── Color overlay hex codes (used by Flutter app renderer) ──────────────────
+colors:
+  organic:   "4CAF50"
+  plastic:   "FFC107"
+  metal:     "9E9E9E"
+  glass:     "00BCD4"
+  paper:     "2196F3"
+  hazardous: "F44336"
+  general:   "212121"
+
+# ── Download (auto-downloads if data/raw is empty) ────────────────────────
+# Run: python scripts/download_datasets.py
+# Datasets used:
+#   - DetectWaste  (~28,000 images, unified bounding boxes)
+#   - TrashBox     (17,785 images, 7 classes including e-waste)
+#   - RealWaste    (4,752 images, real-world conditions, 9 classes)
+#   - TACO         (1,500 images, instance segmentation masks — eval benchmark)

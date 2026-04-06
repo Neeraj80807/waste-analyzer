@@ -1,0 +1,34 @@
+# Waste Analyzer AI — Phase 1 Dependencies
+# Install: pip install -r requirements.txt
+# For GPU: also run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# ── Core AI Framework ─────────────────────────────────────────────────────────
+ultralytics>=8.3.0          # YOLOv11 training, export, inference
+torch>=2.1.0                # PyTorch (CPU version; GPU requires manual install)
+torchvision>=0.16.0         # Vision transforms and datasets
+
+# ── Data Processing ──────────────────────────────────────────────────────────
+numpy>=1.24.0               # Numerical operations
+opencv-python>=4.8.0        # Image reading, processing, visualization
+Pillow>=10.0.0              # Image format support
+PyYAML>=6.0                 # Config file parsing
+scipy>=1.11.0               # Scientific computing (used in augmentation)
+
+# ── Dataset Tools ────────────────────────────────────────────────────────────
+huggingface_hub>=0.20.0     # DetectWaste dataset download from HF Hub
+roboflow>=1.1.0             # Optional: Roboflow dataset management + augmentation
+
+# ── Export Dependencies ───────────────────────────────────────────────────────
+onnx>=1.15.0                # ONNX model export
+onnxruntime>=1.17.0         # ONNX inference validation
+# coremltools>=7.0          # Core ML export (macOS only — uncomment on Mac)
+# tensorflow>=2.13.0        # TFLite export (auto-installed by ultralytics if needed)
+
+# ── Evaluation & Visualization ───────────────────────────────────────────────
+matplotlib>=3.7.0           # Training curves, confusion matrix plots
+seaborn>=0.12.0             # Enhanced confusion matrix visualization
+tqdm>=4.65.0                # Progress bars for dataset processing
+pandas>=2.0.0               # Metrics dataframes
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=7.4.0               # Unit test runner

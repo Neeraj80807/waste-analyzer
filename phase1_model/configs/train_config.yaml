@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Waste Analyzer AI — YOLOv11 Training Hyperparameters
+# Run: python scripts/train.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+model: yolo11n-seg.pt        # pretrained on COCO — transfer learning base
+data:  configs/waste.yaml    # dataset config
+task:  segment               # instance segmentation
+
+# ── Core training settings ─────────────────────────────────────────────────
+epochs:     100
+imgsz:      640              # input image size (640x640)
+batch:      16               # 16 for A100 GPU; reduce to 8 for T4 / 8GB VRAM
+workers:    8                # dataloader workers
+device:     0                # GPU device (0 = first GPU; 'cpu' for CPU only)
+project:    models/          # output directory
+name:       waste_v1         # run name → saves to models/waste_v1/
+
+# ── Optimizer ──────────────────────────────────────────────────────────────
+optimizer:  AdamW            # AdamW for stable convergence
+lr0:        0.001            # initial learning rate
+lrf:        0.01             # final learning rate (lr0 * lrf)
+momentum:   0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# ── Augmentation ──────────────────────────────────────────────────────────
+# These settings are critical for dump-ground robustness
+hsv_h:      0.015            # hue augmentation (fraction)
+hsv_s:      0.7              # saturation augmentation
+hsv_v:      0.4              # value/brightness augmentation
+degrees:    15.0             # rotation (+/- degrees) — waste piles at any angle
+translate:  0.1              # translation fraction
+scale:      0.5              # scale (+/- gain) — objects at varying distances
+shear:      0.0
+perspective: 0.0
+flipud:     0.1              # vertical flip probability (uncommon but useful)
+fliplr:     0.5              # horizontal flip probability
+mosaic:     1.0              # mosaic augmentation (combines 4 images — critical)
+mixup:      0.1              # mixup augmentation probability
+copy_paste: 0.1              # copy-paste augmentation (for segmentation)
+
+# ── Loss weights ─────────────────────────────────────────────────────────
+box:        7.5              # box loss weight
+cls:        0.5              # class loss weight
+dfl:        1.5              # distribution focal loss weight
+pose:       12.0             # pose loss weight (unused in seg)
+kobj:       2.0              # keypoint objectness (unused in seg)
+
+# ── Segmentation specific ─────────────────────────────────────────────────
+mask_ratio: 4                # mask downsampling ratio (higher = faster, less detail)
+overlap_mask: true           # overlapping masks during training
+
+# ── Validation & saving ───────────────────────────────────────────────────
+val:        true             # run validation every epoch
+save:       true             # save checkpoints
+save_period: 10              # save checkpoint every N epochs
+patience:   25               # early stopping patience (epochs without improvement)
+exist_ok:   false            # overwrite existing run
+verbose:    true
+
+# ── Inference (used during validation) ───────────────────────────────────
+conf:       0.25             # confidence threshold
+iou:        0.7              # NMS IoU threshold
+max_det:    300              # max detections per image
